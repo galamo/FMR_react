@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where React fits</title>
+<meta name="claude:search" content="Animated flow diagram showing where React sits before the browser: TSX becomes React elements, the reconciler diffs them, only changes reach the DOM, then the browser does layout and paint. Step through with play, back and next. Dark panel with two lanes, React and Browser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d141c;--panel:#141e29;--line:#2a3a4b;--ink:#eef3f8;--muted:#9fb1c3;--dim:#56697d}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:18px/1.4 "Space Grotesk",system-ui,sans-serif;padding:20px 16px 28px;overflow-x:clip}
+.wrap{max-width:1500px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:clamp(28px,3.6vw,48px);line-height:1.05;font-weight:700}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+svg text{font-family:"Space Grotesk",system-ui,sans-serif}
+svg .mono{white-space:pre;font-family:"JetBrains Mono",ui-monospace,monospace}
+.cap{display:flex;gap:18px;align-items:center;min-height:2.6em}
+.cap .n{font-size:clamp(34px,4vw,56px);font-weight:700;color:var(--dim);width:1.6ch;flex:none}
+.cap p{margin:0;font-size:clamp(22px,2.6vw,36px);line-height:1.2;font-weight:500}
+.rail{display:flex;gap:6px}
+.rail div{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .3s}
+.rail div.on{background:#5cc8ff}
+.ctl{display:flex;flex-wrap:wrap;gap:10px}
+button{font:600 18px "Space Grotesk",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 20px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible{outline:3px solid #5cc8ff;outline-offset:2px}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.node rect.box{transition:stroke .3s,fill .3s}
+.wire{transition:stroke .3s,opacity .3s}
+.wire.on{stroke-dasharray:14 12;animation:flow 1s linear infinite;opacity:1}
+@keyframes flow{to{stroke-dashoffset:-52}}
+.reveal{transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){.wire.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Where React fits</h1>
+  <div class="stage"><svg id="svg" viewBox="0 0 1600 900" role="img" aria-label="Where React fits">
+    <defs>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#18242f" stroke-width="1"/></pattern>
+    </defs>
+    <rect width="1600" height="900" fill="url(#grid)"/>
+    <g id="zones"></g><g id="wires"></g><g id="nodes"></g><g id="packets"></g>
+  </svg></div>
+  <div class="cap" aria-live="polite"><span class="n" id="n">0</span><p id="txt"></p></div>
+  <div class="rail" id="rail"></div>
+  <div class="ctl">
+    <button class="pri" id="play" type="button">Pause</button>
+    <button id="prev" type="button">◀ Back</button>
+    <button id="next" type="button">Next ▶</button>
+    <button id="replay" type="button">Replay</button>
+  </div>
+</div>
+<script>
+{
+const CFG = {"zones": [{"x": 20, "y": 20, "w": 1560, "h": 410, "label": "React \u00b7 JavaScript", "c": "#b18cff"}, {"x": 20, "y": 470, "w": 1560, "h": 410, "label": "Browser", "c": "#3ddc97"}], "nodes": [{"id": "tsx", "x": 60, "y": 110, "w": 440, "h": 280, "label": "TSX", "c": "#ffd84d", "lines": ["<Badge tone=\"ok\">", "  Paid", "</Badge>"], "ly0": 140, "lh": 44, "lfs": 30, "lx": 40}, {"id": "el", "x": 580, "y": 110, "w": 440, "h": 280, "label": "React Element", "fs": 40, "c": "#b18cff", "lines": ["{ type: Badge,", "  props: {", "    tone: \"ok\" } }"], "ly0": 140, "lh": 44, "lfs": 30, "lx": 40}, {"id": "rec", "x": 1100, "y": 110, "w": 440, "h": 280, "label": "Reconciler", "c": "#b18cff", "lines": ["old vs new", "\u2192 1 change"], "ly0": 150, "lh": 48, "lfs": 32, "lx": 60}, {"id": "dom", "x": 1100, "y": 560, "w": 440, "h": 280, "label": "DOM", "c": "#ff8a5c", "lines": ["span.textContent", "  = \"Paid\""], "ly0": 150, "lh": 48, "lfs": 30, "lx": 40}, {"id": "lay", "x": 580, "y": 560, "w": 440, "h": 280, "label": "Layout", "c": "#ffb547", "sub": "where + how big"}, {"id": "pnt", "x": 60, "y": 560, "w": 440, "h": 280, "label": "Paint", "c": "#3ddc97", "extra": "<rect x=\"130\" y=\"680\" width=\"280\" height=\"80\" rx=\"40\" fill=\"#3ddc97\"/><text x=\"270\" y=\"733\" text-anchor=\"middle\" font-size=\"38\" font-weight=\"700\" fill=\"#0b1117\">Paid</text>"}], "wires": [{"id": "t2e", "d": "M500 250 H580"}, {"id": "e2r", "d": "M1020 250 H1100"}, {"id": "r2d", "d": "M1320 390 V560"}, {"id": "d2l", "d": "M1100 700 H1020"}, {"id": "l2p", "d": "M580 700 H500"}, {"id": "p2t", "d": "M280 560 V390"}], "steps": [{"on": ["tsx"], "txt": "You write components in TSX.", "d": 2.6}, {"on": ["el"], "p": [{"w": "t2e", "label": "compile", "c": "#b18cff"}], "txt": "JSX becomes plain objects."}, {"on": ["rec"], "p": [{"w": "e2r", "label": "diff", "c": "#b18cff"}], "txt": "The reconciler compares old vs new."}, {"on": ["dom"], "p": [{"w": "r2d", "label": "1 DOM write", "c": "#ff8a5c"}], "txt": "Only the change reaches the DOM."}, {"on": ["lay"], "p": [{"w": "d2l", "c": "#ffb547"}], "txt": "The browser runs layout\u2026"}, {"on": ["pnt"], "p": [{"w": "l2p", "c": "#3ddc97"}], "txt": "\u2026and paint. React never paints."}, {"on": ["tsx", "el", "rec"], "p": [{"w": "p2t", "label": "setState", "c": "#ffd84d"}], "w": ["t2e", "e2r"], "txt": "Next setState: render, diff, write only what changed.", "d": 3.8}]};
+const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);if(p)p.appendChild(n);return n};
+const LINE='#2a3a4b', DIM='#56697d', MUTED='#9fb1c3', INK='#eef3f8';
+
+for(const z of CFG.zones||[]){
+  el('rect',{x:z.x,y:z.y,width:z.w,height:z.h,rx:26,fill:'#0d141c','fill-opacity':.6,stroke:LINE,'stroke-width':2,'stroke-dasharray':'10 8'},$('zones'));
+  const t=el('text',{x:z.x+26,y:z.y+44,fill:z.c,'font-size':30,'font-weight':700},$('zones'));t.textContent=z.label;
+}
+const W={};
+for(const w of CFG.wires){W[w.id]=el('path',{d:w.d,class:'wire',fill:'none',stroke:LINE,'stroke-width':5,opacity:.6,'stroke-linecap':'round'},$('wires'))}
+const N={};
+for(const n of CFG.nodes){
+  const g=el('g',{class:'node'},$('nodes'));
+  const box=el('rect',{class:'box',x:n.x,y:n.y,width:n.w,height:n.h,rx:24,fill:'#0f1821',stroke:LINE,'stroke-width':3},g);
+  const hasBody=(n.lines&&n.lines.length)||n.extra;
+  const ly=hasBody? n.y+58 : n.y+n.h/2+(n.sub?-4:14);
+  const lab=el('text',{x:n.x+n.w/2,y:ly,'text-anchor':'middle',fill:MUTED,'font-size':n.fs||44,'font-weight':700},g);lab.textContent=n.label;
+  let sub=null;
+  if(n.sub){sub=el('text',{x:n.x+n.w/2,y:ly+40,'text-anchor':'middle',fill:DIM,'font-size':26},g);sub.textContent=n.sub}
+  const rv=el('g',{class:'reveal',opacity:0},g);
+  (n.lines||[]).forEach((s,i)=>{const t=el('text',{class:'mono',x:n.x+(n.lx??28),y:n.y+(n.ly0??(sub?140:110))+i*(n.lh||38),fill:n.lc||INK,'font-size':n.lfs||28,'font-weight':500,'xml:space':'preserve'},rv);t.textContent=s});
+  if(n.extra){const x=el('g',{},rv);x.innerHTML=n.extra}
+  N[n.id]={n,box,lab,sub,rv};
+}
+const PK=[0,1,2].map(()=>{const g=el('g',{opacity:0},$('packets'));
+  const pill=el('rect',{y:-74,height:46,rx:23,fill:'#141e29','stroke-width':3},g);
+  const t=el('text',{y:-41,'text-anchor':'middle','font-size':28,'font-weight':700},g);
+  const dot=el('circle',{r:16,filter:'url(#glow)'},g);return{g,pill,t,dot}});
+
+const S=CFG.steps, rail=$('rail');
+S.forEach(()=>rail.appendChild(document.createElement('div')));
+let i=0,t=0,playing=true,last=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+
+function paintStatic(){
+  const seen=new Set();
+  for(let k=0;k<i;k++)for(const id of S[k].on||[])seen.add(id);
+  const on=new Set(S[i].on||[]);
+  for(const id in N){const {n,box,lab,sub,rv}=N[id];const a=on.has(id),v=seen.has(id)||a;
+    box.setAttribute('stroke',a?n.c:v?n.c+'88':LINE);
+    box.setAttribute('fill',a?n.c+'22':v?n.c+'0d':'#0f1821');
+    box.setAttribute('filter',a?'url(#glow)':'');
+    lab.setAttribute('fill',a||v?INK:MUTED);
+    if(sub)sub.setAttribute('fill',a?MUTED:DIM);
+    rv.setAttribute('opacity',v?1:0);
+  }
+  const ws=new Set((S[i].p||[]).map(p=>p.w).concat(S[i].w||[]));
+  for(const id in W){const a=ws.has(id);W[id].classList.toggle('on',a);
+    const c=(S[i].p||[]).find(p=>p.w===id)?.c||'#5cc8ff';W[id].setAttribute('stroke',a?c:LINE)}
+  $('n').textContent=i; $('txt').textContent=S[i].txt;
+  [...rail.children].forEach((d,k)=>d.classList.toggle('on',k<=i));
+}
+function paintPackets(){
+  const st=S[i], d=st.d||3.2, ps=st.p||[];
+  PK.forEach((pk,k)=>{const p=ps[k];if(!p){pk.g.setAttribute('opacity',0);return}
+    const path=W[p.w], L=path.getTotalLength();
+    const u=reduce?1:ease(Math.min(1,t/(d*.7)));
+    const pt=path.getPointAtLength(L*u);
+    pk.g.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+    pk.g.setAttribute('opacity',u>=1?0:1);
+    pk.dot.setAttribute('fill',p.c);pk.pill.setAttribute('stroke',p.c);pk.t.setAttribute('fill',p.c);
+    if(pk.t.textContent!==(p.label||'')){pk.t.textContent=p.label||'';}
+    const bw=p.label?pk.t.getComputedTextLength()+40:0;pk.pill.setAttribute('width',bw);pk.pill.setAttribute('x',-bw/2);pk.pill.setAttribute('opacity',p.label?1:0);
+  });
+}
+function go(k){i=(k+S.length)%S.length;t=0;paintStatic();paintPackets()}
+function frame(ts){
+  if(last==null)last=ts;const dt=(ts-last)/1000;last=ts;
+  t+=dt;if(playing){if(t>(S[i].d||3.2)){if(i<S.length-1)go(i+1);else{playing=false;$('play').textContent='Play'}}}
+  paintPackets();requestAnimationFrame(frame);
+}
+$('play').onclick=()=>{if(!playing&&i===S.length-1)go(0);playing=!playing;$('play').textContent=playing?'Pause':'Play'};
+$('replay').onclick=()=>{go(0);playing=true;$('play').textContent='Pause'};
+$('next').onclick=()=>{playing=false;$('play').textContent='Play';go(Math.min(i+1,S.length-1))};
+$('prev').onclick=()=>{playing=false;$('play').textContent='Play';go(Math.max(i-1,0))};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click();if(e.key===' '){e.preventDefault();$('play').click()}});
+const m=location.hash.match(/^#s(\d+)$/);go(m?Math.min(+m[1],S.length-1):0);if(m){playing=false;$('play').textContent='Play';t=99}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

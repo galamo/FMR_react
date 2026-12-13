@@ -1,0 +1,24 @@
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+.DS_Store
+
+# -----------------------------------------------------------------------------
+# Exercise solutions: hidden from students until you publish them.
+#
+#   npm run publish:lab5   (lab6, lab7, lab8)
+#
+# The publish script runs that lab's solution tests, deletes the two lines of
+# the lab's block below, and commits the solutions folder together with this
+# file. Keep each "# solutions:labN" marker directly above its path line.
+# -----------------------------------------------------------------------------
+# solutions:lab5
+labs/lab5-state-ownership/solutions/
+# solutions:lab6
+labs/lab6-tanstack-query/solutions/
+# solutions:lab7
+labs/lab7-forms-actions/solutions/
+# solutions:lab8
+labs/lab8-composition/solutions/

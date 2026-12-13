@@ -1,0 +1,17 @@
+{
+  "name": "@shopops/panel-kit",
+  "version": "1.1.0",
+  "description": "Composable panels, disclosures and search fields for ShopOps widgets.",
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": {
+      "types": "./index.ts",
+      "default": "./index.ts"
+    }
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

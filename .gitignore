@@ -1,0 +1,9 @@
+# Dependencies in any directory
+**/node_modules/
+
+# Internal planning notes
+plans_internal/
+
+.claude/
+
+plan

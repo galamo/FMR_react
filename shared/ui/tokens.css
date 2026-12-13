@@ -1,0 +1,25 @@
+/*
+ * ShopOps design tokens (Day 2, Lab 8).
+ *
+ * A component library builds on tokens, never on raw values: change a token and every
+ * component follows, in light and dark mode. The --so-* names are the PUBLIC contract;
+ * they map onto the lab's base palette in styles.css.
+ */
+:root {
+  --so-color-bg: var(--bg);
+  --so-color-surface: var(--surface);
+  --so-color-text: var(--text);
+  --so-color-muted: var(--muted);
+  --so-color-border: var(--border);
+  --so-color-accent: var(--primary);
+  --so-color-on-accent: var(--primary-text);
+  --so-color-danger: var(--danger);
+  --so-color-success: var(--success);
+
+  --so-space-1: 0.25rem;
+  --so-space-2: 0.5rem;
+  --so-space-3: 0.75rem;
+  --so-space-4: 1rem;
+  --so-radius: var(--radius);
+  --so-focus-ring: 0 0 0 3px color-mix(in srgb, var(--primary) 35%, transparent);
+}

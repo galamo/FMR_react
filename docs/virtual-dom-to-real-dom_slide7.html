@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual DOM → real DOM</title>
+<meta name="claude:search" content="Animated flow diagram of React batching three setState calls, building a new virtual tree in memory, diffing it against the current tree, and committing all changes to the real DOM in one pass before a single paint. Step through with play, back and next. Dark panel with render and commit zones.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d141c;--panel:#141e29;--line:#2a3a4b;--ink:#eef3f8;--muted:#9fb1c3;--dim:#56697d}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:18px/1.4 "Space Grotesk",system-ui,sans-serif;padding:20px 16px 28px;overflow-x:clip}
+.wrap{max-width:1500px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:clamp(28px,3.6vw,48px);line-height:1.05;font-weight:700}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+svg text{font-family:"Space Grotesk",system-ui,sans-serif}
+svg .mono{white-space:pre;font-family:"JetBrains Mono",ui-monospace,monospace}
+.cap{display:flex;gap:18px;align-items:center;min-height:2.6em}
+.cap .n{font-size:clamp(34px,4vw,56px);font-weight:700;color:var(--dim);width:1.6ch;flex:none}
+.cap p{margin:0;font-size:clamp(22px,2.6vw,36px);line-height:1.2;font-weight:500}
+.rail{display:flex;gap:6px}
+.rail div{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .3s}
+.rail div.on{background:#5cc8ff}
+.ctl{display:flex;flex-wrap:wrap;gap:10px}
+button{font:600 18px "Space Grotesk",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 20px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible{outline:3px solid #5cc8ff;outline-offset:2px}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.node rect.box{transition:stroke .3s,fill .3s}
+.wire{transition:stroke .3s,opacity .3s}
+.wire.on{stroke-dasharray:14 12;animation:flow 1s linear infinite;opacity:1}
+@keyframes flow{to{stroke-dashoffset:-52}}
+.reveal{transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){.wire.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Virtual DOM → real DOM</h1>
+  <div class="stage"><svg id="svg" viewBox="0 0 1600 900" role="img" aria-label="Virtual DOM → real DOM">
+    <defs>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#18242f" stroke-width="1"/></pattern>
+    </defs>
+    <rect width="1600" height="900" fill="url(#grid)"/>
+    <g id="zones"></g><g id="wires"></g><g id="nodes"></g><g id="packets"></g>
+  </svg></div>
+  <div class="cap" aria-live="polite"><span class="n" id="n">0</span><p id="txt"></p></div>
+  <div class="rail" id="rail"></div>
+  <div class="ctl">
+    <button class="pri" id="play" type="button">Pause</button>
+    <button id="prev" type="button">◀ Back</button>
+    <button id="next" type="button">Next ▶</button>
+    <button id="replay" type="button">Replay</button>
+  </div>
+</div>
+<script>
+{
+const CFG = {"zones": [{"x": 15, "y": 20, "w": 1135, "h": 860, "label": "Render \u00b7 in memory", "c": "#b18cff"}, {"x": 1170, "y": 20, "w": 415, "h": 860, "label": "Commit \u00b7 one pass", "c": "#3ddc97"}], "nodes": [{"id": "s1", "x": 40, "y": 220, "w": 210, "h": 100, "label": "setState", "fs": 36, "c": "#ffd84d"}, {"id": "s2", "x": 40, "y": 400, "w": 210, "h": 100, "label": "setState", "fs": 36, "c": "#ffd84d"}, {"id": "s3", "x": 40, "y": 580, "w": 210, "h": 100, "label": "setState", "fs": 36, "c": "#ffd84d"}, {"id": "batch", "x": 300, "y": 360, "w": 200, "h": 180, "label": "Batch", "fs": 40, "c": "#5cc8ff", "sub": "1 update"}, {"id": "new", "x": 540, "y": 110, "w": 290, "h": 330, "label": "New tree", "fs": 40, "c": "#b18cff", "extra": "<line x1=\"680\" y1=\"230\" x2=\"600\" y2=\"300\" stroke=\"#56697d\" stroke-width=\"4\"/><line x1=\"680\" y1=\"230\" x2=\"760\" y2=\"300\" stroke=\"#56697d\" stroke-width=\"4\"/><line x1=\"600\" y1=\"300\" x2=\"560\" y2=\"370\" stroke=\"#56697d\" stroke-width=\"4\"/><line x1=\"600\" y1=\"300\" x2=\"640\" y2=\"370\" stroke=\"#56697d\" stroke-width=\"4\"/><line x1=\"760\" y1=\"300\" x2=\"725\" y2=\"370\" stroke=\"#56697d\" stroke-width=\"4\"/><line x1=\"760\" y1=\"300\" x2=\"795\" y2=\"370\" stroke=\"#56697d\" stroke-width=\"4\"/><circle cx=\"680\" cy=\"230\" r=\"18\" fill=\"#9fb1c3\"/><circle cx=\"600\" cy=\"300\" r=\"18\" fill=\"#9fb1c3\"/><circle cx=\"760\" cy=\"300\" r=\"18\" fill=\"#9fb1c3\"/><circle cx=\"560\" cy=\"370\" r=\"18\" fill=\"#9fb1c3\"/><circle cx=\"640\" cy=\"370\" r=\"18\" fill=\"#ffb547\"/><circle cx=\"725\" cy=\"370\" r=\"18\" fill=\"#9fb1c3\"/><circle cx=\"795\" cy=\"370\" r=\"18\" fill=\"#3ddc97\"/>"}, {"id": "cur", "x": 540, "y": 470, "w": 290, "h": 330, "label": "Current", "fs": 40, "c": "#9fb1c3", "extra": "<line x1=\"680\" y1=\"580\" x2=\"600\" y2=\"650\" stroke=\"#56697d\" stroke-width=\"4\"/><line x1=\"680\" y1=\"580\" x2=\"760\" y2=\"650\" stroke=\"#56697d\" stroke-width=\"4\"/><line x1=\"600\" y1=\"650\" x2=\"560\" y2=\"720\" stroke=\"#56697d\" stroke-width=\"4\"/><line x1=\"600\" y1=\"650\" x2=\"640\" y2=\"720\" stroke=\"#56697d\" stroke-width=\"4\"/><line x1=\"760\" y1=\"650\" x2=\"725\" y2=\"720\" stroke=\"#56697d\" stroke-width=\"4\"/><circle cx=\"680\" cy=\"580\" r=\"18\" fill=\"#9fb1c3\"/><circle cx=\"600\" cy=\"650\" r=\"18\" fill=\"#9fb1c3\"/><circle cx=\"760\" cy=\"650\" r=\"18\" fill=\"#9fb1c3\"/><circle cx=\"560\" cy=\"720\" r=\"18\" fill=\"#9fb1c3\"/><circle cx=\"640\" cy=\"720\" r=\"18\" fill=\"#9fb1c3\"/><circle cx=\"725\" cy=\"720\" r=\"18\" fill=\"#9fb1c3\"/>"}, {"id": "diff", "x": 880, "y": 300, "w": 240, "h": 300, "label": "Diff", "fs": 40, "c": "#ffb547", "lines": ["\u270e text", "+ <li>"], "ly0": 150, "lh": 56, "lfs": 32, "lx": 40, "lc": "#ffb547"}, {"id": "dom", "x": 1200, "y": 110, "w": 360, "h": 380, "label": "Real DOM", "fs": 40, "c": "#ff8a5c", "lines": ["<ul>", "  <li>Paid</li>", "  <li>New</li>"], "ly0": 150, "lh": 56, "lfs": 32, "lx": 50}, {"id": "paint", "x": 1200, "y": 560, "w": 360, "h": 240, "label": "Paint", "fs": 40, "c": "#3ddc97", "sub": "once"}], "wires": [{"id": "a", "d": "M250 270 C280 270 270 410 300 410"}, {"id": "b", "d": "M250 450 H300"}, {"id": "c", "d": "M250 630 C280 630 270 490 300 490"}, {"id": "b2n", "d": "M500 420 C520 420 520 275 540 275"}, {"id": "n2d", "d": "M830 275 C855 275 855 400 880 400"}, {"id": "c2d", "d": "M830 635 C855 635 855 500 880 500"}, {"id": "d2r", "d": "M1120 450 C1160 450 1160 300 1200 300"}, {"id": "r2p", "d": "M1380 490 V560"}], "steps": [{"on": ["s1", "s2", "s3"], "txt": "One click, three setState calls.", "d": 2.6}, {"on": ["batch"], "p": [{"w": "a", "c": "#ffd84d"}, {"w": "b", "c": "#ffd84d"}, {"w": "c", "c": "#ffd84d"}], "txt": "React batches them into one update."}, {"on": ["new"], "p": [{"w": "b2n", "label": "render", "c": "#b18cff"}], "txt": "Build a new virtual tree in memory."}, {"on": ["diff", "cur"], "p": [{"w": "n2d", "c": "#b18cff"}, {"w": "c2d", "c": "#9fb1c3"}], "txt": "Diff it against the current tree.", "d": 3.6}, {"on": ["dom"], "p": [{"w": "d2r", "label": "commit", "c": "#ff8a5c"}], "txt": "Apply every change to the real DOM, in one pass.", "d": 3.6}, {"on": ["paint"], "p": [{"w": "r2p", "c": "#3ddc97"}], "txt": "The browser paints once."}, {"on": ["new", "cur", "diff", "dom", "paint"], "txt": "Diff in memory. Write to the DOM once.", "d": 3.6}]};
+const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);if(p)p.appendChild(n);return n};
+const LINE='#2a3a4b', DIM='#56697d', MUTED='#9fb1c3', INK='#eef3f8';
+
+for(const z of CFG.zones||[]){
+  el('rect',{x:z.x,y:z.y,width:z.w,height:z.h,rx:26,fill:'#0d141c','fill-opacity':.6,stroke:LINE,'stroke-width':2,'stroke-dasharray':'10 8'},$('zones'));
+  const t=el('text',{x:z.x+26,y:z.y+44,fill:z.c,'font-size':30,'font-weight':700},$('zones'));t.textContent=z.label;
+}
+const W={};
+for(const w of CFG.wires){W[w.id]=el('path',{d:w.d,class:'wire',fill:'none',stroke:LINE,'stroke-width':5,opacity:.6,'stroke-linecap':'round'},$('wires'))}
+const N={};
+for(const n of CFG.nodes){
+  const g=el('g',{class:'node'},$('nodes'));
+  const box=el('rect',{class:'box',x:n.x,y:n.y,width:n.w,height:n.h,rx:24,fill:'#0f1821',stroke:LINE,'stroke-width':3},g);
+  const hasBody=(n.lines&&n.lines.length)||n.extra;
+  const ly=hasBody? n.y+58 : n.y+n.h/2+(n.sub?-4:14);
+  const lab=el('text',{x:n.x+n.w/2,y:ly,'text-anchor':'middle',fill:MUTED,'font-size':n.fs||44,'font-weight':700},g);lab.textContent=n.label;
+  let sub=null;
+  if(n.sub){sub=el('text',{x:n.x+n.w/2,y:ly+40,'text-anchor':'middle',fill:DIM,'font-size':26},g);sub.textContent=n.sub}
+  const rv=el('g',{class:'reveal',opacity:0},g);
+  (n.lines||[]).forEach((s,i)=>{const t=el('text',{class:'mono',x:n.x+(n.lx??28),y:n.y+(n.ly0??(sub?140:110))+i*(n.lh||38),fill:n.lc||INK,'font-size':n.lfs||28,'font-weight':500,'xml:space':'preserve'},rv);t.textContent=s});
+  if(n.extra){const x=el('g',{},rv);x.innerHTML=n.extra}
+  N[n.id]={n,box,lab,sub,rv};
+}
+const PK=[0,1,2].map(()=>{const g=el('g',{opacity:0},$('packets'));
+  const pill=el('rect',{y:-74,height:46,rx:23,fill:'#141e29','stroke-width':3},g);
+  const t=el('text',{y:-41,'text-anchor':'middle','font-size':28,'font-weight':700},g);
+  const dot=el('circle',{r:16,filter:'url(#glow)'},g);return{g,pill,t,dot}});
+
+const S=CFG.steps, rail=$('rail');
+S.forEach(()=>rail.appendChild(document.createElement('div')));
+let i=0,t=0,playing=true,last=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+
+function paintStatic(){
+  const seen=new Set();
+  for(let k=0;k<i;k++)for(const id of S[k].on||[])seen.add(id);
+  const on=new Set(S[i].on||[]);
+  for(const id in N){const {n,box,lab,sub,rv}=N[id];const a=on.has(id),v=seen.has(id)||a;
+    box.setAttribute('stroke',a?n.c:v?n.c+'88':LINE);
+    box.setAttribute('fill',a?n.c+'22':v?n.c+'0d':'#0f1821');
+    box.setAttribute('filter',a?'url(#glow)':'');
+    lab.setAttribute('fill',a||v?INK:MUTED);
+    if(sub)sub.setAttribute('fill',a?MUTED:DIM);
+    rv.setAttribute('opacity',v?1:0);
+  }
+  const ws=new Set((S[i].p||[]).map(p=>p.w).concat(S[i].w||[]));
+  for(const id in W){const a=ws.has(id);W[id].classList.toggle('on',a);
+    const c=(S[i].p||[]).find(p=>p.w===id)?.c||'#5cc8ff';W[id].setAttribute('stroke',a?c:LINE)}
+  $('n').textContent=i; $('txt').textContent=S[i].txt;
+  [...rail.children].forEach((d,k)=>d.classList.toggle('on',k<=i));
+}
+function paintPackets(){
+  const st=S[i], d=st.d||3.2, ps=st.p||[];
+  PK.forEach((pk,k)=>{const p=ps[k];if(!p){pk.g.setAttribute('opacity',0);return}
+    const path=W[p.w], L=path.getTotalLength();
+    const u=reduce?1:ease(Math.min(1,t/(d*.7)));
+    const pt=path.getPointAtLength(L*u);
+    pk.g.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+    pk.g.setAttribute('opacity',u>=1?0:1);
+    pk.dot.setAttribute('fill',p.c);pk.pill.setAttribute('stroke',p.c);pk.t.setAttribute('fill',p.c);
+    if(pk.t.textContent!==(p.label||'')){pk.t.textContent=p.label||'';}
+    const bw=p.label?pk.t.getComputedTextLength()+40:0;pk.pill.setAttribute('width',bw);pk.pill.setAttribute('x',-bw/2);pk.pill.setAttribute('opacity',p.label?1:0);
+  });
+}
+function go(k){i=(k+S.length)%S.length;t=0;paintStatic();paintPackets()}
+function frame(ts){
+  if(last==null)last=ts;const dt=(ts-last)/1000;last=ts;
+  t+=dt;if(playing){if(t>(S[i].d||3.2)){if(i<S.length-1)go(i+1);else{playing=false;$('play').textContent='Play'}}}
+  paintPackets();requestAnimationFrame(frame);
+}
+$('play').onclick=()=>{if(!playing&&i===S.length-1)go(0);playing=!playing;$('play').textContent=playing?'Pause':'Play'};
+$('replay').onclick=()=>{go(0);playing=true;$('play').textContent='Pause'};
+$('next').onclick=()=>{playing=false;$('play').textContent='Play';go(Math.min(i+1,S.length-1))};
+$('prev').onclick=()=>{playing=false;$('play').textContent='Play';go(Math.max(i-1,0))};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click();if(e.key===' '){e.preventDefault();$('play').click()}});
+const m=location.hash.match(/^#s(\d+)$/);go(m?Math.min(+m[1],S.length-1):0);if(m){playing=false;$('play').textContent='Play';t=99}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

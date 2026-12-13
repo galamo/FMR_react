@@ -1,0 +1,21 @@
+/* panel-kit styles: built ONLY on the --so-* design tokens (shared/ui/tokens.css). */
+.pk-panel {
+  background: var(--so-color-surface);
+  color: var(--so-color-text);
+  border: 1px solid var(--so-color-border);
+  border-radius: var(--so-radius);
+}
+.pk-header { display: flex; align-items: center; justify-content: space-between; gap: var(--so-space-2); padding: var(--so-space-3) var(--so-space-4); border-bottom: 1px solid var(--so-color-border); }
+.pk-heading { margin: 0; font-size: 1rem; }
+.pk-body { padding: var(--so-space-4); }
+.pk-actions { display: flex; gap: var(--so-space-2); justify-content: flex-end; padding: var(--so-space-3) var(--so-space-4); border-top: 1px solid var(--so-color-border); }
+.pk-compact .pk-header, .pk-compact .pk-actions { padding: var(--so-space-1) var(--so-space-2); }
+.pk-compact .pk-body { padding: var(--so-space-2); }
+.pk-toggle, .pk-disclosure-button {
+  all: unset; cursor: pointer; display: inline-flex; gap: var(--so-space-2); align-items: center;
+  border-radius: var(--so-radius); padding: 0 var(--so-space-1);
+}
+.pk-toggle:focus-visible, .pk-disclosure-button:focus-visible, .pk-search input:focus-visible { box-shadow: var(--so-focus-ring); outline: none; }
+.pk-disclosure-content { padding: var(--so-space-2) 0 0 var(--so-space-4); }
+.pk-search { display: grid; gap: var(--so-space-1); }
+.pk-search input { padding: var(--so-space-2); border: 1px solid var(--so-color-border); border-radius: var(--so-radius); background: var(--so-color-bg); color: var(--so-color-text); }

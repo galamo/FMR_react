@@ -1,0 +1,33 @@
+{
+  "name": "fmr-react-course",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Advanced React course: the course API, shared code, and one lab project per day.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "api",
+    "day1-labs",
+    "day2-labs"
+  ],
+  "scripts": {
+    "api": "npm run start -w api",
+    "api:watch": "npm run watch -w api",
+    "day1": "npm run -w day1-labs",
+    "day2": "npm run -w day2-labs",
+    "test": "npm run test -w day1-labs; npm run test -w day2-labs",
+    "verify": "npm run verify -w day1-labs && npm run verify -w day2-labs",
+    "typecheck": "npm run typecheck -w api && npm run typecheck -w day1-labs; npm run typecheck -w day2-labs",
+    "lint": "eslint api shared"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "globals": "^16.0.0",
+    "typescript-eslint": "^8.46.0"
+  }
+}
