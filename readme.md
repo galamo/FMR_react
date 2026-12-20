@@ -112,7 +112,7 @@ Built from the plans in [`plan/plans_examples/example-plans/`](plan/plans_exampl
 
 ## Day 2 labs
 
-All Day 2 labs live in [`day2-labs/`](day2-labs/README.md) (plan: [`plan/Day2_Labs_Plan.md`](plan/Day2_Labs_Plan.md)). Each lab has one realistic example, two exercises with tests (Exercise 2 is stretch-safe), gitignored solutions (`npm run publish:labN`), a **How it runs** page with animated flows, and a README with a "UI flows: what to click and what to watch" table.
+All Day 2 labs live in [`day2-labs/`](day2-labs/README.md) (plan: [`plan/Day2_Labs_Plan.md`](plan/Day2_Labs_Plan.md)). The scheduled labs (5–8) each have one realistic example, two exercises with tests (Exercise 2 is stretch-safe), gitignored solutions (`npm run publish:labN`), a **How it runs** page with animated flows, and a README with a "UI flows: what to click and what to watch" table.
 
 ### Lab 5: State ownership (Module 5)
 An **Orders Desk**. The status filter and search live in the URL (Back/Forward work, links can be shared). The selection lives in a reducer and is pruned when the filter changes, in the event handler, not an Effect. Context value identity is shown with render counters. A second page mounts two widgets as **two React roots** that share one host store through `useSyncExternalStore`. The exercises fix a panel that copies state with Effects, then build that shared host store.
@@ -136,6 +136,9 @@ A **panel kit** packaged like a real library:
 - a public `index.ts`, `exports` and `peerDependencies`.
 
 Another team's widget, in its own root, imports only the public entry, and ESLint blocks deep imports. The exercises turn a 12-prop config component into slots, then package the kit and consume it.
+
+### [Lab 9: React `use()` with an insurance API](day2-labs/labs/lab9-use-hook/README.md) (bonus)
+Start an insurance request before the details component renders, then read the same promise with `use()`. A configurable API delay exposes the Suspense spinner; a simulated HTTP error shows how to retry with a fresh promise.
 
 ## Commands
 

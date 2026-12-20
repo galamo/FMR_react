@@ -1,0 +1,30 @@
+{
+    "accountBank": {
+      "accountId": "acct_example_001",
+      "accountNumberMasked": "****4821",
+      "accountType": "business_checking",
+      "accountStatus": "active",
+      "accountHolderName": "Example Trading Ltd.",
+      "customerId": "cust_example_042",
+      "bankId": "bank_example_007",
+      "bankName": "Example Bank",
+      "branchCode": "014",
+      "branchName": "Central Branch",
+      "countryCode": "US",
+      "currency": "USD",
+      "currentBalance": "12500.75",
+      "availableBalance": "12250.75",
+      "pendingDebitAmount": "250.00",
+      "overdraftLimit": "0.00",
+      "dailyTransferLimit": "5000.00",
+      "monthlyFee": "10.00",
+      "annualInterestRatePercent": "0.50",
+      "openedOn": "2024-03-18",
+      "balanceUpdatedAt": "2026-12-13T09:30:00Z",
+      "statementFrequency": "monthly",
+      "statementDelivery": "electronic",
+      "debitCardEnabled": true,
+      "internationalTransfersEnabled": false,
+      "lowBalanceAlertThreshold": "500.00"
+    }
+  }

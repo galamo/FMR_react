@@ -7,14 +7,17 @@
  *   Sales (Lab 6)        /api/sales/summary, /api/sales/top-products
  *   Day 2 (Day 2 labs 5–8)   /api/t/:tenantId/orders|products, PATCH /api/customers/:id,
  *                        /api/orders/:id/notes, POST /api/__reset   (mutable data: api/db.ts)
+ *   Day 2 (Lab 9)        /api/finance/insurance
  *   Labs 12–20           /api/users, /api/posts, /api/notes, /api/title, /api/likes, /api/user,
  *                        /api/catalog/*, /api/vitals/users, /api/details
  *
  * Data comes from shared/data, the same files the labs use for their types and fixtures.
  */
+import { INSURANCE_DEFAULT_DELAY_MS, INSURANCE_ENDPOINT, type InsuranceDetails } from '../shared/contracts/insurance';
 import { orders } from '../shared/data/orders';
 import { products } from '../shared/data/products';
 import { tasks } from '../shared/data/tasks';
+import { money } from '../shared/money';
 import { addProduct, listProducts, renderProductPage } from './domain/catalog';
 import {
   addNote,
@@ -189,4 +192,22 @@ export const routes: readonly Route[] = [
   { method: 'PATCH', path: '/api/customers/:id', latency: 700, handle: ({ params, body }) => updateCustomer(params.id ?? '', body) },
   { method: 'GET', path: '/api/orders/:id/notes', latency: 400, handle: ({ params }) => listNotes(params.id ?? '') },
   { method: 'POST', path: '/api/orders/:id/notes', latency: 900, status: 201, handle: ({ params, body }) => addNote(params.id ?? '', body) },
+
+  // ---- Day 2, Lab 9 · use(): app.ts waits with setTimeout before sending the policy ----
+  {
+    method: 'GET',
+    path: INSURANCE_ENDPOINT,
+    latency: INSURANCE_DEFAULT_DELAY_MS,
+    handle: ({ delayMs }): InsuranceDetails => ({
+      policyNumber: 'DEMO-HOME-1042',
+      policyholder: 'Maya Levi',
+      insurer: 'Example Mutual',
+      coverageType: 'Home insurance',
+      monthlyPremium: money(12_900, 'ILS'),
+      deductible: money(100_000, 'ILS'),
+      coverageLimit: money(60_000_000, 'ILS'),
+      renewalDate: '2027-07-01',
+      delayMs,
+    }),
+  },
 ];

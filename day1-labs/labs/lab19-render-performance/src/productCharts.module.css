@@ -1,0 +1,48 @@
+.chartGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+
+.chart {
+  margin: 0;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 650;
+}
+
+.pie {
+  width: min(100%, 11rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--code-bg);
+  margin: 0.6rem auto;
+}
+
+.total {
+  margin: 0;
+  text-align: center;
+}
+
+.legend {
+  font-variant-numeric: tabular-nums;
+}
+
+.legendItem {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 0.2rem;
+}
+
+.value {
+  text-align: end;
+}

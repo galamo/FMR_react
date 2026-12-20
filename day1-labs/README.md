@@ -45,6 +45,7 @@ Built from `plan/plans_examples/example-plans/01…13`. Same layout: **Without**
 | [Lab 19](labs/lab19-render-performance/README.md) | 11 | memo, transitions and debounce: Keep input responsive, render less often, skip unchanged rows | – |
 | [Lab 20](labs/lab20-lazy-and-boundaries/README.md) | 12 | Lazy loading and error boundaries: React.lazy, Suspense, a feature boundary, data Suspense with use() | yes |
 | [Lab 21](labs/lab21-list-to-details/README.md) | 13 | List to details with React Router: Routes, Route, Link and a URL parameter | – |
+| [Lab 22](labs/lab22-refs-vs-state/README.md) | – | useRef vs useState: a hidden attempts counter, and signup forms built with refs and with state (Zod) | – |
 
 ## Setup
 
@@ -83,7 +84,7 @@ Each exercise ships with **tests that fail until you solve it**. You're done whe
 | Command | What it does |
 |---|---|
 | `npm run api` / `api:watch` | Start the lab API on port 4000 (`api:watch` restarts on server edits) |
-| `npm run lab1` … `lab21` | Dev server for one lab (example + exercises, or Without / With / Flow, in the top nav) |
+| `npm run lab1` … `lab22` | Dev server for one lab (example + exercises, or Without / With / Flow, in the top nav) |
 | `npm run test:lab1` … | Exercise tests for one lab |
 | `npm run test:lab1 -- ex1` | Only the tests whose path matches `ex1` |
 | `npm run test:watch` | Vitest watch mode |

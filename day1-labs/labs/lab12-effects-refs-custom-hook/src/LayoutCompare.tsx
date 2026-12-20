@@ -12,7 +12,15 @@ export function EffectBox() {
     el.style.height = `${el.offsetHeight}px`;
     void el.offsetHeight; // force layout
     el.style.height = '250px';
+
+    function getDataFromApi(){
+      // const data = await getData
+      // setState(data)
+    }
+    getDataFromApi()
   }, []);
+
+  
   return (
     <div>
       <h3>useEffect</h3>

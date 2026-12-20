@@ -4,6 +4,7 @@ import { Intro } from '@shared/ui/LabInfo';
 import { LabShell, type LabRoute } from '@shared/ui/LabShell';
 import { BrokenDebouncedFilter, DebouncedFilter } from './DebouncedFilter';
 import { FlowPage } from './FlowPage';
+import { ProductAggregations } from './ProductAggregations';
 import { SelectableList, SelectableListPlain } from './SelectableList';
 import { BlockingFilter, TransitionFilter } from './TransitionFilter';
 
@@ -26,6 +27,7 @@ const routes: LabRoute[] = [
           <BrokenDebouncedFilter />
         </div>
         <SelectableListPlain />
+        <ProductAggregations memoized={false} />
       </>
     ),
   },
@@ -43,6 +45,7 @@ const routes: LabRoute[] = [
           <DebouncedFilter />
         </div>
         <SelectableList />
+        <ProductAggregations memoized />
       </>
     ),
   },

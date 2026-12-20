@@ -1,0 +1,29 @@
+.insurance-actions {
+  margin: 0.75rem 0 1rem;
+}
+
+.insurance-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 1rem;
+  background: var(--code-bg);
+  border-radius: var(--radius);
+}
+
+.insurance-fields dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.insurance-fields dd {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insurance-spinner {
+    animation: none;
+  }
+}

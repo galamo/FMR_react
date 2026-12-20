@@ -17,7 +17,7 @@ Same domain as Day 1, **ShopOps** (orders, products, customers, notes), now with
 
 Buffer rule: if a module runs over, its Exercise 2 becomes homework (every Exercise 2 is stretch-safe).
 
-## The four labs at a glance
+## The scheduled labs at a glance
 
 | Lab | Example | Exercise 1 | Exercise 2 (stretch) |
 |---|---|---|---|
@@ -26,7 +26,11 @@ Buffer rule: if a module runs over, its Exercise 2 becomes homework (every Exerc
 | [7 · Forms and Actions](labs/lab7-forms-actions/README.md) | `<form action>` + `useActionState` + `useFormStatus`, 422 field errors, `use()` + Suspense, `useOptimistic` notes, three ways to write | An accessible product form with an Action | Optimistic notes that disappear cleanly on failure |
 | [8 · Composition](labs/lab8-composition/README.md) | Compound `Panel`, controlled/uncontrolled `Disclosure`, `SearchField` handle, public entry + peer deps, a consumer in its own root | From 12 config props to slots + accessible toggle | Package the kit (exports, peer deps, handle) and consume it |
 
-Every lab also has a **How it runs** page: an "About this example" card and animated, step-by-step diagrams of what happens. Every README has a **UI flows: what to click and what to watch** table.
+Labs 5–8 also have a **How it runs** page with animated, step-by-step flows and a **UI flows: what to click and what to watch** table in each README.
+
+**Bonus demo — [Lab 9 · React `use()` with an insurance API](labs/lab9-use-hook/README.md):** Start a real HTTP request before the details component renders. Try preloading, a configurable server delay, a Suspense spinner, and error recovery. Run it with `npm run day2 -- lab9` from the course root.
+
+**Bonus demo — [Lab 10 · From prop drilling to `useContext`](labs/lab10-use-context/README.md):** Compare the same order filter with and without a context provider. Follow the prop hops, the wrapper, and a state update started by a deep child on the **Flow** page. Run it with `npm run day2 -- lab10` from the course root; no API is needed.
 
 ## Setup
 
@@ -47,11 +51,11 @@ npm run day2 -- lab5
 cd day2-labs && npm run lab5      # opens http://localhost:5173 with "Lab 5 · State ownership"
 ```
 
-All four labs call the API with real HTTP requests (DevTools → Network). Day 2 adds tenant-scoped reads, writes with 422 validation errors, order notes, and `POST /api/__reset` (the **Reset data** buttons). If the API is down, the labs show a red banner. Details: [`../api/README.md`](../api/README.md).
+Labs 5–9 call the API with real HTTP requests (DevTools → Network). Day 2 adds tenant-scoped reads, writes with 422 validation errors, order notes, and `POST /api/__reset` (the **Reset data** buttons). Labs 5–8 show a banner if the API is down; Lab 9 demonstrates the error in its own Error Boundary. Details: [`../api/README.md`](../api/README.md).
 
 ## How each lab works
 
-Every lab README follows the lecture order:
+The scheduled lab READMEs follow the lecture order:
 
 1. **What this example shows**: the concept and a diagram.
 2. **UI flows**: what to click, what you should see, and why.
@@ -67,7 +71,11 @@ Each exercise ships with **tests that fail until you solve it**. You're done whe
 |---|---|
 | `npm run api` / `api:watch` | Start the course API (forwards to the root) |
 | `npm run lab5` … `lab8` | Dev server for one lab (Example / Flow / Exercises / Solutions in the top nav) |
+| `npm run lab9` | Bonus demo: `use()` and Suspense with a delayed insurance API |
+| `npm run lab10` | Bonus demo: compare prop drilling with `useContext` |
 | `npm run test:lab5` … `test:lab8` | Exercise tests for one lab |
+| `npm run test:lab9` | Verify pending, fulfilled, and rejected promises, plus API response delays |
+| `npm run test:lab10` | Verify the filter, tenant changes, provider isolation, and Flow steps |
 | `npm run test:lab6 -- ex2` | Only the tests whose path matches `ex2` |
 | `npm run test:watch` | Vitest watch mode |
 | `npm run typecheck` / `typecheck:lab8` | `tsc --noEmit` |

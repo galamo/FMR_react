@@ -22,6 +22,17 @@ Source plan: `plan/plans_examples/example-plans/11-*.md`
 
 **Overlap / notes:** Lab 8 (useTransition), Lab 7 (useDeferredValue), Lab 10/Lab 2 (memo).
 
+## Use case: two independent product charts
+
+At the bottom of both the **Without** and **With** pages, two pie charts aggregate the same local catalog. **Product categories** selects which categories to sum on the left. **Price range** selects which products to count on the right, with $1–$10, $10–$20, and $20–$30 bands. The first two bands exclude their upper endpoint.
+
+Open the browser console and change one dropdown at a time:
+
+- **Without:** either change runs both aggregations.
+- **With:** each `useMemo` depends on its own filter, so only the relevant aggregation runs again. The components can still render. Strict Mode may log a calculation twice in development.
+
+See `src/ProductAggregations.tsx` and `src/productData.ts`.
+
 ## How to run
 
 ```bash
