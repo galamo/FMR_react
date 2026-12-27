@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { debounce } from './debounce';
+import { debounce } from './debounce'; // lodash 
 import { filterItems } from './data';
 import { ItemList } from './ItemList';
-
+const MS_DEBOUNCE = 300;
 /** ✅ One debounced function for the component's lifetime (useMemo), cancelled on unmount. */
 export function DebouncedFilter() {
   const [query, setQuery] = useState('');
@@ -14,7 +14,7 @@ export function DebouncedFilter() {
       debounce((value: string) => {
         setDebouncedQuery(value);
         setEmits((n) => n + 1);
-      }, 300),
+      }, MS_DEBOUNCE),
     [],
   );
   useEffect(() => emit.cancel, [emit]);

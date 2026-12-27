@@ -43,6 +43,14 @@ export function getSalesSummary(region: Region, version: number) {
   return cached(`summary:${region}:${version}`, () => fetchSalesSummary(region));
 }
 
+export async function getSummaryTest(){
+  return new Promise((resolve, reject)=>{
+    setTimeout(()=>{
+     if( typeof resolve === 'function') resolve(1)
+    }, 1000);
+  })
+}
+
 export function getTopProducts(region: Region, version: number) {
   return cached(`top:${region}:${version}`, () => fetchTopProducts(region));
 }

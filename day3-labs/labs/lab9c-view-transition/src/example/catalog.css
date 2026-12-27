@@ -1,0 +1,10 @@
+.stage { min-height: 26rem; overflow: hidden; }
+.catalog { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.tile { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.75rem; width: 100%; display: grid; gap: 0.5rem; text-align: left; cursor: pointer; }
+.photo { display: grid; place-items: center; height: 110px; border-radius: 10px; font-size: 3rem; }
+.photo-large { height: 320px; font-size: 8rem; }
+.photo-audio { background: linear-gradient(135deg, #5cc8ff, #2f5bea); }
+.photo-cables { background: linear-gradient(135deg, #ffd166, #f08a24); }
+.photo-storage { background: linear-gradient(135deg, #3ddc97, #1f8a4c); }
+.photo-accessories { background: linear-gradient(135deg, #b18cff, #7a3ff2); }
+.detail { display: grid; gap: 1.5rem; grid-template-columns: minmax(240px, 1fr) 1fr; align-items: center; }

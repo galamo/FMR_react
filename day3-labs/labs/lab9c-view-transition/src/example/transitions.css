@@ -1,0 +1,26 @@
+/* Classes named by the enter / exit / share props of <ViewTransition>. */
+::view-transition-group(.morph) { animation-duration: 350ms; }
+
+::view-transition-old(.to-left) { animation: 300ms ease both to-left; }
+::view-transition-new(.from-right) { animation: 300ms ease both from-right; }
+::view-transition-old(.to-right) { animation: 300ms ease both to-right; }
+::view-transition-new(.from-left) { animation: 300ms ease both from-left; }
+
+@keyframes to-left { to { opacity: 0; transform: translateX(-80px); } }
+@keyframes from-right { from { opacity: 0; transform: translateX(80px); } }
+@keyframes to-right { to { opacity: 0; transform: translateX(80px); } }
+@keyframes from-left { from { opacity: 0; transform: translateX(-80px); } }
+
+/* The fallback for browsers without View Transitions: only the new content fades in. */
+.fade-in { animation: 250ms ease both fade-in; }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* React does not turn animations off for you. This rule does. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  .fade-in {
+    animation: none !important;
+  }
+}

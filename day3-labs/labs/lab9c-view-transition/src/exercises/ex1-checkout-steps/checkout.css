@@ -1,0 +1,13 @@
+.checkout-step { padding: 1.5rem; margin-bottom: 1rem; border-radius: 10px; background: var(--code-bg); min-height: 8rem; }
+
+::view-transition-old(.step-out-left) { animation: 300ms ease both step-out-left; }
+::view-transition-new(.step-in-right) { animation: 300ms ease both step-in-right; }
+::view-transition-old(.step-out-right) { animation: 300ms ease both step-out-right; }
+::view-transition-new(.step-in-left) { animation: 300ms ease both step-in-left; }
+
+@keyframes step-out-left { to { opacity: 0; transform: translateX(-60px); } }
+@keyframes step-in-right { from { opacity: 0; transform: translateX(60px); } }
+@keyframes step-out-right { to { opacity: 0; transform: translateX(60px); } }
+@keyframes step-in-left { from { opacity: 0; transform: translateX(-60px); } }
+
+/* TODO 3: respect prefers-reduced-motion. */

@@ -1,6 +1,6 @@
 # Course API (Node.js + Express)
 
-One real HTTP API for every day's labs (`day1-labs/`, `day2-labs/`, …). It lives at the course root, outside the lab projects. Each lab's Vite dev server forwards `/api/*` requests to this server, so you see them in **DevTools → Network**.
+One real HTTP API for every day's labs (`day1-labs/`, `day2-labs/`, `day3-labs/`, …). It lives at the course root, outside the lab projects. Each lab's Vite dev server forwards `/api/*` requests to this server, so you see them in **DevTools → Network**.
 
 ## Prerequisites
 
@@ -20,13 +20,14 @@ npm run api:watch      # same, restarts when you edit api/*
 # terminal 2: any lab of any day
 npm run day1 -- lab4
 npm run day2 -- lab5
+npm run day3 -- lab9
 ```
 
 Inside a day folder, `npm run api` works too (it forwards to the root).
 
 Most labs that need the API show a red **"The lab API is not running"** banner when it's unavailable. Day 2 Lab 9 shows a retry message in its Error Boundary.
 
-Use another port with `API_PORT=4100 npm run api` and `API_PORT=4100 npm run day1 -- lab4`. Vite reads the same variable for its proxy.
+Use another port with `API_PORT=4100 npm run api` and `API_PORT=4100 npm run day1 -- lab4`. Vite reads the same variable for its proxy. Day 3 uses the same API: `npm run day3 -- harness`.
 
 ## Endpoints
 

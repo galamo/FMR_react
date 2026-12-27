@@ -11,6 +11,7 @@ FMR_react/
   shared/         types, data, UI kit, API client, test setup: used by every day
   day1-labs/      Day 1: Modules 1–4 (+ extra and syllabus demo labs)
   day2-labs/      Day 2: Modules 5–8
+  day3-labs/      Day 3: Modules 9–12 (Module 9 and 10 labs ready)
 ```
 
 Every lab uses one running example, **ShopOps** (orders, products, customers, notes), and calls the same API with real HTTP requests (open DevTools → Network).
@@ -22,6 +23,8 @@ npm install               # once, at the course root
 npm run api               # terminal 1: the course API on http://localhost:4000 (keep it running)
 npm run day1 -- lab1      # terminal 2: a Day 1 lab (lab1 … lab21)
 npm run day2 -- lab5      #             a Day 2 lab (lab5 … lab8)
+npm run day3 -- lab9a     #             a Day 3 lab (lab9a … lab9d)
+npm run day3 -- harness   #             the Day 3 harness
 ```
 
 Inside a day folder the short form works too: `cd day2-labs && npm run lab5`, `npm run test:lab5`.
@@ -140,6 +143,41 @@ Another team's widget, in its own root, imports only the public entry, and ESLin
 ### [Lab 9: React `use()` with an insurance API](day2-labs/labs/lab9-use-hook/README.md) (bonus)
 Start an insurance request before the details component renders, then read the same promise with `use()`. A configurable API delay exposes the Suspense spinner; a simulated HTTP error shows how to retry with a fresh promise.
 
+## Day 3 labs
+
+Day 3 lives in [`day3-labs/`](day3-labs/README.md) (plan: [`plan/Day3_Labs_Plan.md`](plan/Day3_Labs_Plan.md)). The harness command is `npm run day3 -- harness`.
+
+**Module 9: modern React.** Each lab has one example, two exercises with tests, and gitignored solutions (`npm run publish:lab9a`).
+
+| Lab | Run | Topic |
+|---|---|---|
+| [Lab 9a](day3-labs/labs/lab9a-activity/README.md) | `npm run day3 -- lab9a` | `Activity` |
+| [Lab 9b](day3-labs/labs/lab9b-use-effect-event/README.md) | `npm run day3 -- lab9b` | `useEffectEvent` |
+| [Lab 9c](day3-labs/labs/lab9c-view-transition/README.md) | `npm run day3 -- lab9c` | `ViewTransition` and `addTransitionType` |
+| [Lab 9d](day3-labs/labs/lab9d-server-components/README.md) | `npm run day3 -- lab9d` | Server Components, Server Functions, hydration |
+
+**Module 10: measure performance.** Same structure as Module 9.
+
+| Lab | Run | Topic |
+|---|---|---|
+| [Lab 10a](day3-labs/labs/lab10a-core-web-vitals/README.md) | `npm run day3 -- lab10a` | Core Web Vitals: LCP, INP and CLS, and the fields that explain them |
+| [Lab 10b](day3-labs/labs/lab10b-field-and-lab/README.md) | `npm run day3 -- lab10b` | Field and lab data: Lighthouse, web-vitals and p75 |
+| [Lab 10c](day3-labs/labs/lab10c-devtools-profiler/README.md) | `npm run day3 -- lab10c` | React DevTools Profiler: commits, flamegraph, ranked, why it rendered |
+| [Lab 10d](day3-labs/labs/lab10d-profiler-component/README.md) | `npm run day3 -- lab10d` | The `<Profiler>` component: the six values of `onRender` |
+| [Lab 10e](day3-labs/labs/lab10e-performance-monitor/README.md) | `npm run day3 -- lab10e` | `PerformanceMonitor` and the `withProfiler` higher-order component |
+| [Lab 10f](day3-labs/labs/lab10f-performance-tracks/README.md) | `npm run day3 -- lab10f` | React Performance Tracks: Scheduler and Components |
+| [Lab 10g](day3-labs/labs/lab10g-find-the-bottleneck/README.md) | `npm run day3 -- lab10g` | Long tasks, waterfalls, heavy bundles, excess renders, and which tool to open |
+| [Lab 10h](day3-labs/labs/lab10h-measure-again/README.md) | `npm run day3 -- lab10h` | Practice: baseline, one change, measure again (10,000 users) |
+
+**Testing.** [`lab_testing`](day3-labs/labs/lab_testing/README.md) is one user management app with static, unit, integration and e2e tests.
+
+| Run | What it does |
+|---|---|
+| `npm run day3 -- lab_testing` | Open the app |
+| `npm run day3 -- coverage:lab_testing` | Unit and integration tests, with coverage |
+| `npm run day3 -- e2e:install` | Once: download Chromium for Playwright |
+| `npm run day3 -- e2e:lab_testing:show` | Watch the e2e tests run in a browser |
+
 ## Commands
 
 Run these from the course root:
@@ -148,10 +186,10 @@ Run these from the course root:
 |---|---|
 | `npm install` | Install the API and every day (one `node_modules`) |
 | `npm run api` / `api:watch` | Start the course API on port 4000 (`API_PORT=4100 npm run api` for another port) |
-| `npm run day1 -- lab3` / `npm run day2 -- lab6` | Run any script of a day (`lab3`, `test:lab3`, `lint:lab3`, `publish:lab3`, …) |
+| `npm run day1 -- lab3` / `npm run day2 -- lab6` / `npm run day3 -- harness` | Run any script of a day (`lab3`, `test:lab3`, `lint:lab3`, `publish:lab3`, …) |
 | `npm test` | Every exercise test of every day (starters fail until solved) |
 | `npm run verify` | Every solution of every day must pass |
-| `npm run typecheck` / `lint` | Type check the API and both days / lint `api` + `shared` |
+| `npm run typecheck` / `lint` | Type check the API and every day / lint `api` + `shared` |
 
 Inside a day folder, the per-lab scripts work directly:
 
@@ -162,4 +200,4 @@ Inside a day folder, the per-lab scripts work directly:
 | `npm run typecheck:labN` / `lint:labN` | Type check / lint one lab |
 | `npm run publish:labN` | Verify and publish a lab's solutions |
 
-More detail: [`day1-labs/README.md`](day1-labs/README.md), [`day2-labs/README.md`](day2-labs/README.md) (layout, solutions workflow) and [`api/README.md`](api/README.md) (every endpoint and the latency/failure headers).
+More detail: [`day1-labs/README.md`](day1-labs/README.md), [`day2-labs/README.md`](day2-labs/README.md), [`day3-labs/README.md`](day3-labs/README.md) (layout, solutions workflow) and [`api/README.md`](api/README.md) (every endpoint and the latency/failure headers).

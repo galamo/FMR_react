@@ -1,0 +1,15 @@
+.quick-view { margin-top: 1rem; display: grid; gap: 0.75rem; }
+
+.quick-fade { animation: 250ms ease both quick-fade; }
+@keyframes quick-fade { from { opacity: 0; } }
+
+::view-transition-new(.quick-swap) { animation: 300ms ease both quick-rise; }
+@keyframes quick-rise { from { opacity: 0; transform: translateY(24px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

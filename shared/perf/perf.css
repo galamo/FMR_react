@@ -1,0 +1,13 @@
+.commit-bars { display: flex; align-items: flex-end; gap: 0.4rem; min-height: 120px; margin-bottom: 0.75rem; }
+.commit-bar { display: grid; justify-items: center; gap: 0.2rem; width: 2.6rem; font-variant-numeric: tabular-nums; }
+.commit-bar i { display: block; width: 100%; background: var(--primary); border-radius: 4px 4px 0 0; }
+.vitals { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.vital { border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; min-height: 17rem; }
+.vital dl { display: grid; grid-template-columns: auto auto; gap: 0.15rem 0.75rem; margin: 0.5rem 0 0; font-size: 0.85rem; }
+.vital dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rate-good { color: var(--success); }
+.rate-needs-improvement { color: var(--warning); }
+.rate-poor { color: var(--danger); }
+/* Field names must keep their capital letters: actualDuration, not ACTUALDURATION. */
+th code { text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
+th[scope='row'] { text-transform: none; letter-spacing: 0; font-size: 0.9rem; color: var(--text); }

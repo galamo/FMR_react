@@ -14,7 +14,12 @@ export function saveTitleOnServer(title: string): Promise<SavedTitle> {
 }
 
 export function addLike(text: string): Promise<Like> {
+
   return postJson('/api/likes', { text }) as Promise<Like>;
+}
+
+export async function addLikeAsync(text: string) {
+  await new Promise((resolve,reject) => setTimeout(reject, 2000));
 }
 
 export function fetchUser(): Promise<ProfileUser> {

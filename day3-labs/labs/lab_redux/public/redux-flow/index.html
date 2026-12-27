@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How Redux works: one-way data flow</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>How Redux works: one-way data flow</h1>
+      <p class="lead">
+        Data moves around one loop, always in the same direction. A component never changes the state itself:
+        it dispatches an action, a reducer calculates the next state, and the component reads the result.
+      </p>
+
+      <div class="toolbar">
+        <div class="scenarios" role="group" aria-label="Scenario">
+          <button type="button" data-scenario="sync">Add to cart</button>
+          <button type="button" data-scenario="async">Load products (thunk)</button>
+          <button type="button" data-scenario="error">Load products, API fails</button>
+        </div>
+        <div class="controls" role="group" aria-label="Playback">
+          <button type="button" id="back">Back</button>
+          <button type="button" id="next" class="primary">Next step</button>
+          <button type="button" id="play">Play</button>
+        </div>
+      </div>
+
+      <div class="diagram" tabindex="0" role="region" aria-label="Diagram, scrolls sideways on small screens">
+        <svg viewBox="0 0 960 490" role="img" aria-label="The loop: UI component, action, middleware, reducer, state, selector, and back to the UI component. The middleware can also talk to the products API.">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto">
+              <path d="M0 0 L10 5 L0 10 z" class="arrowhead" />
+            </marker>
+          </defs>
+
+          <rect class="store" x="484" y="8" width="232" height="474" rx="14" />
+          <text class="store-label" x="600" y="34">Store</text>
+
+          <g class="edges">
+            <path id="ui-action" d="M125 200 V100 H264" />
+            <path id="action-mw" d="M440 100 H504" />
+            <path id="mw-api" d="M690 85 H764" />
+            <path id="api-mw" d="M770 115 H696" />
+            <path id="mw-reducer" d="M600 145 V199" />
+            <path id="reducer-state" d="M600 295 V349" />
+            <path id="state-selector" d="M510 400 H446" />
+            <path id="selector-ui" d="M270 400 H125 V301" />
+          </g>
+          <text class="edge-label" x="137" y="90">dispatch(…)</text>
+          <text class="edge-label" x="137" y="422">re-render</text>
+          <text class="edge-label" x="612" y="327">next state</text>
+
+          <g class="node" data-node="ui"><rect x="40" y="205" width="170" height="90" rx="10" /><text x="125" y="245">UI component</text><text class="sub" x="125" y="268">React</text></g>
+          <g class="node" data-node="action"><rect x="270" y="55" width="170" height="90" rx="10" /><text x="355" y="95">Action</text><text class="sub" x="355" y="118">what happened</text></g>
+          <g class="node" data-node="mw"><rect x="510" y="55" width="180" height="90" rx="10" /><text x="600" y="95">Middleware</text><text class="sub" x="600" y="118">thunk: async work</text></g>
+          <g class="node outside" data-node="api"><rect x="770" y="55" width="160" height="90" rx="10" /><text x="850" y="95">Products API</text><text class="sub" x="850" y="118">dummyjson.com</text></g>
+          <g class="node" data-node="reducer"><rect x="510" y="205" width="180" height="90" rx="10" /><text x="600" y="245">Reducer</text><text class="sub" x="600" y="268">(state, action) → state</text></g>
+          <g class="node" data-node="state"><rect x="510" y="355" width="180" height="90" rx="10" /><text x="600" y="395">State</text><text class="sub" x="600" y="418">products + cart</text></g>
+          <g class="node" data-node="selector"><rect x="270" y="355" width="170" height="90" rx="10" /><text x="355" y="395">Selector</text><text class="sub" x="355" y="418">useSelector</text></g>
+
+          <g id="packet" hidden><rect y="-15" height="30" rx="15" /><text y="5"></text></g>
+        </svg>
+      </div>
+
+      <section class="step" aria-live="polite">
+        <p class="step-count" id="count"></p>
+        <h2 id="title"></h2>
+        <p id="text"></p>
+      </section>
+
+      <div class="panels">
+        <section>
+          <h3 id="file"></h3>
+          <pre id="code" tabindex="0" aria-labelledby="file"></pre>
+        </section>
+        <section>
+          <h3 id="state-title">Store state after this step</h3>
+          <pre id="state" tabindex="0" aria-labelledby="state-title"></pre>
+          <p class="hint">Highlighted lines changed in this step.</p>
+        </section>
+      </div>
+
+      <section>
+        <h2>The rules behind the loop</h2>
+        <dl>
+          <dt>One store</dt>
+          <dd>The shared state is a single object. Each slice owns one key of it: <code>state.products</code> and <code>state.cart</code>.</dd>
+          <dt>State is read-only</dt>
+          <dd>The only way to change it is to dispatch an action, so every change has a name you can find in Redux DevTools.</dd>
+          <dt>Reducers are pure functions</dt>
+          <dd>The same state and action always give the same result. No HTTP calls, timers or random values: that work goes in a thunk.</dd>
+        </dl>
+      </section>
+    </main>
+  </body>
+</html>

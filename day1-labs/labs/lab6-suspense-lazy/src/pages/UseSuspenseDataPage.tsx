@@ -2,7 +2,7 @@ import { Suspense, use, useState, useTransition } from 'react';
 import { Button } from '@shared/ui/Button';
 import { Elapsed } from '../components/Elapsed';
 import { CardSkeleton, SummaryView, TopProductsView } from '../components/SalesViews';
-import { getSalesSummary, getTopProducts, type Region, type SalesSummary, type TopProduct } from '../data/salesApi';
+import { getSalesSummary, getSummaryTest, getTopProducts, type Region, type SalesSummary, type TopProduct } from '../data/salesApi';
 import { RegionPicker } from './UseEffectDataPage';
 
 /**
@@ -21,6 +21,7 @@ export function UseSuspenseDataPage() {
 
   // Both promises are created here, in parallel. They are cached, so re-renders get the SAME promise.
   const summaryPromise = getSalesSummary(selection.region, version);
+  const summaryPromiseTest = getSummaryTest();
   const topPromise = getTopProducts(selection.region, version);
 
   const select = (region: Region) => {
@@ -65,6 +66,7 @@ export function UseSuspenseDataPage() {
       />
 
       <div className={isPending ? 'stale' : undefined} style={{ display: 'grid', gap: '1rem' }}>
+        
         <Suspense
           fallback={
             <>
@@ -76,14 +78,22 @@ export function UseSuspenseDataPage() {
           <SummaryCard promise={summaryPromise} since={selection.since} />
           <TopProductsCard promise={topPromise} since={selection.since} />
         </Suspense>
+
+        
       </div>
     </div>
   );
 }
-
+const isLoad = true;
 function SummaryCard({ promise, since }: { promise: Promise<SalesSummary>; since: number }) {
-  const summary = use(promise); // suspends until resolved
-  return <SummaryView summary={summary} footer={<p className="small muted">ready after <Elapsed since={since} /></p>} />;
+   let summary: SalesSummary | undefined = {region: 'north', revenueCents: 0, orders: 0, avgOrderCents: 0}
+   if(isLoad) {
+     summary = use(promise); // suspends until resolved
+   }
+  return <div>
+    
+    <SummaryView summary={summary} footer={<p className="small muted">ready after <Elapsed since={since} /></p>} />;
+  </div>
 }
 
 function TopProductsCard({ promise, since }: { promise: Promise<TopProduct[]>; since: number }) {

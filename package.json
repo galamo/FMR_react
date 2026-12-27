@@ -10,16 +10,18 @@
   "workspaces": [
     "api",
     "day1-labs",
-    "day2-labs"
+    "day2-labs",
+    "day3-labs"
   ],
   "scripts": {
     "api": "npm run start -w api",
     "api:watch": "npm run watch -w api",
     "day1": "npm run -w day1-labs",
     "day2": "npm run -w day2-labs",
-    "test": "npm run test -w day1-labs; npm run test -w day2-labs",
-    "verify": "npm run verify -w day1-labs && npm run verify -w day2-labs",
-    "typecheck": "npm run typecheck -w api && npm run typecheck -w day1-labs; npm run typecheck -w day2-labs",
+    "day3": "npm run -w day3-labs",
+    "test": "npm run test -w day1-labs; npm run test -w day2-labs; npm run test -w day3-labs",
+    "verify": "npm run verify -w day1-labs && npm run verify -w day2-labs && npm run verify -w day3-labs",
+    "typecheck": "npm run typecheck -w api && npm run typecheck -w day1-labs; npm run typecheck -w day2-labs; npm run typecheck -w day3-labs",
     "lint": "eslint api shared"
   },
   "devDependencies": {

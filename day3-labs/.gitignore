@@ -1,0 +1,40 @@
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+.DS_Store
+stats.html
+test-results/
+playwright-report/
+
+# -----------------------------------------------------------------------------
+# Exercise solutions: hidden from students until you publish them.
+# Add a "# solutions:labN" block here when a lab with solutions is created.
+# -----------------------------------------------------------------------------
+# solutions:lab9a
+labs/lab9a-activity/solutions/
+# solutions:lab9b
+labs/lab9b-use-effect-event/solutions/
+# solutions:lab9c
+labs/lab9c-view-transition/solutions/
+# solutions:lab9d
+labs/lab9d-server-components/solutions/
+# solutions:lab10a
+labs/lab10a-core-web-vitals/solutions/
+# solutions:lab10b
+labs/lab10b-field-and-lab/solutions/
+# solutions:lab10c
+labs/lab10c-devtools-profiler/solutions/
+# solutions:lab10d
+labs/lab10d-profiler-component/solutions/
+# solutions:lab10e
+labs/lab10e-performance-monitor/solutions/
+# solutions:lab10f
+labs/lab10f-performance-tracks/solutions/
+# solutions:lab10g
+labs/lab10g-find-the-bottleneck/solutions/
+# solutions:lab10h
+labs/lab10h-measure-again/solutions/
+# solutions:lab_testing
+labs/lab_testing/solutions/
